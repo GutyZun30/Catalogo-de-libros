@@ -14,10 +14,10 @@ export function BookList() {
         <>
             {books.length == 0 ? (<Center><Image src={loading}/></Center>) :(
             <section>
-                <Flex drirection='column'>
+                <Flex direction='column'>
                 {
-                    data.map(data =>(
-                        <BookItem key={data.id} {...data} />
+                    books.map(data =>(
+                        <BookItem key={data.key} id={data.key.split('/').pop()} {...data} />
                     ))
                 }
                 </Flex>

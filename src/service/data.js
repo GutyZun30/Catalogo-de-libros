@@ -1,10 +1,10 @@
-const URL = "https://openlibrary.org/search.json?q=javascript&fields=*";
+const URL = "https://openlibrary.org/search.json?fields=*";
 
 export function getData() {
   try {
-    return fetch(URL + "?num_items=20").then((response) => {
+    return fetch(URL + "&q=javascript&limit=20").then((response) => {
       let data = response.json();
-      return data;
+      return data.then((data) => data.docs);
     });
   } catch (error) {
     console.error(error);
@@ -13,9 +13,9 @@ export function getData() {
 
 export function getBookDetail(bookid) {
   try {
-    return fetch(URL + "?id" + bookid).then((response) => {
+    return fetch(URL + "&q=" + encodeURIComponent("key:/works/" + bookid) + "&limit=1").then((response) => {
       let data = response.json();
-      return data;
+      return data.then((data) => data.docs);
     });
   } catch (error) {
     console.error(error);
@@ -24,9 +24,9 @@ export function getBookDetail(bookid) {
 
 export function getBookSearch(word) {
   try {
-    return fetch(URL + "?ketword=" + word).then((response) => {
+    return fetch(URL + "&q=" + encodeURIComponent(word) + "&limit=20").then((response) => {
       let data = response.json();
-      return data;
+      return data.then((data) => data.docs);
     });
   } catch (error) {
     console.error(error);

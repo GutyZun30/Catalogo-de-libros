@@ -13,7 +13,7 @@ function App() {
       <Box ml="15%" mr="15%" mt="50px">
         <Routes>
           <Route path="/" element={<BookList />} />
-          <Route path="/search" element={<BookSearchList />} />
+          <Route path="/search/:word" element={<BookSearchList />} />
           <Route path="/book/:id" element={<BookDetail />} />
         </Routes>
       </Box>
