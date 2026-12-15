@@ -10,3 +10,14 @@ export function getData() {
     console.error(error);
   }
 }
+
+export function getBookDetail(bookid) {
+    try {
+        return fetch(URL + "?id" + bookid).then((response) => {
+            let data = response.json();
+            return data;
+        });
+    } catch (error) {
+        console.error(error);
+    }
+}
