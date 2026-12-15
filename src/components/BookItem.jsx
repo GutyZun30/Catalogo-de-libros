@@ -5,7 +5,7 @@ import {FaBook, FaLanguage} from 'react-icons/fa'
 export function BookItem (book) {
     return (
         <Box w='100%' p='4px' display='flex' borderWidth='1px' borderRadius='lg'>
-            <Image src={'https://covers.openlibrary.org/b/id/' + book.cover_i + '-M.jpg'} width='100px' borderRadius='1g'/>
+            <Image src={'https://covers.openlibrary.org/b/id/' + book.cover_i + '-M.jpg'} width='100px' borderRadius='lg'/>
             <Box display='flex' p='4' flexDirection='column'>
                 <Text as= 'samp' fontSize='xl'>{book.title}</Text>
                 <Text color='teal'>{book.first_publish_year}</Text>

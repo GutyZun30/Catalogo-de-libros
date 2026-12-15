@@ -18,4 +18,17 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+  {
+    files: ['src/components/ui/color-mode.jsx', 'src/components/ui/toaster.jsx'],
+    rules: {
+      'react-refresh/only-export-components': [
+        'error',
+        {
+          allowConstantExport: true,
+          allowCompoundComponents: true,
+          allowExportNames: ['useColorMode', 'useColorModeValue', 'toaster'],
+        },
+      ],
+    },
+  },
 ])

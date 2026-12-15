@@ -14,7 +14,7 @@ export function BookDetail() {
 
     return (
         <Box mt='50'>
-                <Box mt='6' borderWidth='1px' borderRadius='1g' p='6'>
+                <Box mt='6' borderWidth='1px' borderRadius='lg' p='6'>
                     {!book[0]?(<Center><Image src={loading}/></Center>):(
                     <>
                      <Flex mb='2'>

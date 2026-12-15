@@ -5,7 +5,7 @@ import {useState} from 'react'
 import logo from '../img/logo.png'
 
 export function Header() {
-    const [word, setWord] = useState([]);
+    const [word, setWord] = useState('');
     return (
         <>
         <Flex w='100%' h='70px' p='6px' align='center' justify='flex-start' bgColor='#2B6CB0' color='white'>
@@ -13,7 +13,7 @@ export function Header() {
                 <Image src={logo} h='50px'/>
             </Link>
             <Box w='500px'>
-                <InputGroup endElement={<Link to={'/search/' + word}><FaSearch cursor='pointer' color='black'/></Link>}>
+                <InputGroup endElement={<Link to={'/search/' + encodeURIComponent(word)}><FaSearch cursor='pointer' color='black'/></Link>}>
                     <Input size='sm' ml='10' bgColor='white' color='black' onChange={event => setWord(event.target.value)}/>
                 </InputGroup>
             </Box>
