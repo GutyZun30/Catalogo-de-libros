@@ -12,12 +12,23 @@ export function getData() {
 }
 
 export function getBookDetail(bookid) {
-    try {
-        return fetch(URL + "?id" + bookid).then((response) => {
-            let data = response.json();
-            return data;
-        });
-    } catch (error) {
-        console.error(error);
-    }
+  try {
+    return fetch(URL + "?id" + bookid).then((response) => {
+      let data = response.json();
+      return data;
+    });
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+export function getBookSearch(word) {
+  try {
+    return fetch(URL + "?ketword=" + word).then((response) => {
+      let data = response.json();
+      return data;
+    });
+  } catch (error) {
+    console.error(error);
+  }
 }
